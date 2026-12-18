@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmer Procurement Schedule and Status Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Farmer Procurement Schedule and Status Platform</h1>
+    <p>Plan crop pickups from farmers and track each lot until it is delivered and paid.</p>
+  </div>
+  <div class="actions">
+    <button class="ghost" id="exportBtn">Export CSV</button>
+    <button id="addBtn">Add procurement</button>
+  </div>
+</header>
+
+<main>
+  <section class="stats" id="stats" aria-label="Summary"></section>
+
+  <section class="toolbar">
+    <div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
+    <input type="search" id="search" placeholder="Search farmer, crop or village" aria-label="Search">
+  </section>
+
+  <section class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Farmer</th><th>Crop</th><th>Quantity</th><th>Rate (₹/qtl)</th><th>Value (₹)</th><th>Pickup date</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No procurements match. Add one or clear the filter.</p>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dlgTitle">Add procurement</h2>
+    <input type="hidden" id="fId">
+    <label>Farmer name<input id="fFarmer" required></label>
+    <label>Village / location<input id="fVillage" required></label>
+    <label>Phone<input id="fPhone" inputmode="tel" placeholder="Optional"></label>
+    <div class="two">
+      <label>Crop<input id="fCrop" list="crops" required></label>
+      <label>Quantity (quintals)<input id="fQty" type="number" min="0.1" step="0.1" required></label>
+    </div>
+    <datalist id="crops"><option>Paddy</option><option>Wheat</option><option>Maize</option><option>Groundnut</option><option>Tomato</option><option>Onion</option><option>Sugarcane</option></datalist>
+    <div class="two">
+      <label>Rate (₹ per quintal)<input id="fRate" type="number" min="1" required></label>
+      <label>Pickup date<input id="fDate" type="date" required></label>
+    </div>
+    <label>Status<select id="fStatus"></select></label>
+    <label>Notes<textarea id="fNotes" rows="2" placeholder="Optional"></textarea></label>
+    <div class="actions">
+      <button type="button" class="ghost" id="cancelBtn">Cancel</button>
+      <button type="submit" id="saveBtn">Save procurement</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
